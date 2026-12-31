@@ -1,0 +1,5 @@
+89230df4f6b45e9de3a7826142393718414d2c502eadbc2d16c8ee4a12d1b8c5  EDA-Builder-0.6.0-Android.apk
+dcdc534dee3b74bf4f1121bf0f1db6d2767f502ddccf78676ce98a56eeb493da  EDA-Builder-0.6.0-Examples.zip
+dfe54ced68ffea82c3b81ac1e5f2663ffa3a69f45651809b8e976b0c72d9fce8  EDA-Builder-0.6.0-Mac-Universal.dmg
+48321d4d6334edebfc0c5fc2cf8dba5168fa32c4d6718e01cb76b8472deac980  EDA-Builder-0.6.0-Mobile.zip
+d379a6ea7eabf207ce10d915dffad7c589c0899a71802442b54daf24c49d7e73  EDA-Builder-0.6.0-Windows-x64.exe
