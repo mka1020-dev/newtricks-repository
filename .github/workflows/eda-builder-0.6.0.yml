@@ -1,0 +1,34 @@
+name: Publish EDA Builder 0.6.0 downloads
+on:
+  push:
+    branches: [eda-builder-0.6.0]
+    paths: ['EDA-Builder-0.6.0/SHA256SUMS.txt']
+permissions:
+  contents: write
+concurrency: eda-builder-0.6.0
+jobs:
+  downloads:
+    if: github.repository == 'mka1020-dev/newtricks-repository'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the offline packages
+        working-directory: EDA-Builder-0.6.0
+        run: |
+          set -eu
+          cat mac/*.part > EDA-Builder-0.6.0-Mac-Universal.dmg
+          cat windows/*.part > EDA-Builder-0.6.0-Windows-x64.exe
+          sha256sum -c SHA256SUMS.txt
+      - name: Publish verified installers as a preview
+        working-directory: EDA-Builder-0.6.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create eda-builder-v0.6.0 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "EDA Builder 0.6.0 · Offline preview" --notes-file INSTALL.md \
+            EDA-Builder-0.6.0-Mac-Universal.dmg EDA-Builder-0.6.0-Windows-x64.exe \
+            EDA-Builder-0.6.0-Android.apk EDA-Builder-0.6.0-Mobile.zip SHA256SUMS.txt
