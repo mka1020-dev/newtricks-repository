@@ -1,0 +1,16 @@
+{
+  "name":"EDA Builder",
+  "short_name":"EDA Builder",
+  "description":"Offline schematic, PCB and simulation workspace with local revisions.",
+  "id":"./",
+  "start_url":"./index.html",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"any",
+  "theme_color":"#161a21",
+  "background_color":"#161a21",
+  "icons":[
+    {"src":"./icon-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+    {"src":"./icon-512.png","type":"image/png","sizes":"512x512","purpose":"any"}
+  ]
+}
